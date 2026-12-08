@@ -1,6 +1,6 @@
 /* Service worker: bikin app tetap bisa dibuka walau offline.
    Kalau kamu update index.html, naikkan angka VERSI di bawah supaya pengguna dapat versi baru. */
-const VERSI = 'bearuang-v1';
+const VERSI = 'bearuang-v3';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
