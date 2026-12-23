@@ -1,0 +1,20 @@
+name: Reminder rekap jam 18.00
+# Jam di bawah memakai UTC. WIB = UTC + 7.
+on:
+  schedule:
+    - cron: '47 9 * * *'   # mulai 16.47 WIB, lalu menunggu sampai jam 18.00 pas
+  workflow_dispatch:       # tombol "Run workflow" buat ngetes, langsung dikirim
+permissions:
+  contents: read
+jobs:
+  pengingat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - run: node otomatis/pengingat.mjs
+        env:
+          PENGINGAT: ${{ secrets.PENGINGAT }}
+          JAM: '18:00'
+          ZONA: Asia/Jakarta   # WITA: Asia/Makassar, WIT: Asia/Jayapura
+          LANGSUNG: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
