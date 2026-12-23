@@ -293,7 +293,29 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--prim)}
 .swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .sw{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;max-width:44px}
 .sw.on{box-shadow:0 0 0 2.5px var(--card),0 0 0 5px var(--prim)}
-.kode{width:100%;height:74px;resize:none;font:13px/1.4 monospace;word-break:break-all}
+.ajak{position:relative;display:flex;gap:13px;padding:16px;border-radius:var(--r);background:var(--tint);color:var(--ontint);margin-bottom:16px}
+.ajak .ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.ajak b{display:block;font-size:15px;padding-right:34px}.ajak small{display:block;font-size:13.5px;color:var(--txt);margin:2px 0 11px;line-height:1.45}
+.ajak .x{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;background:none}
+.notif{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--soft);margin:14px 0 4px}
+.notif .logo{width:38px;height:38px}.notif b{display:block;font-size:14px}.notif small{font-size:13.5px;line-height:1.45;color:var(--mute);display:block}
+.notif time{float:right;font-size:12px;font-weight:500;color:var(--mute)}
+.jam{display:block;width:100%;font-family:var(--judul);font-size:44px;font-weight:700;letter-spacing:-1px;text-align:center;padding:10px;border-radius:20px;background:var(--soft);border:1.5px solid transparent;color:var(--txt);min-height:78px}
+.jam::-webkit-date-and-time-value{text-align:center}
+.jam:focus{border-color:var(--prim);outline:0}
+.hari7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hari7 button{min-height:44px;border-radius:13px;background:var(--soft);font-weight:700;font-size:13px;text-align:center;color:var(--mute)}
+.hari7 button.on{background:var(--prim);color:var(--onprim)}
+.saklar{flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.saklar::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.saklar.on{background:var(--prim)}.saklar.on::after{transform:translateX(20px)}
+.status{display:flex;gap:10px;align-items:center;padding:13px 15px;border-radius:16px;background:var(--soft);font-size:14px;line-height:1.45;margin-top:12px}
+.status.ok{background:var(--inbg);color:var(--in)}.status.buruk{background:var(--outbg);color:var(--out)}
+.webv{position:fixed;inset:0;z-index:90;background:rgba(10,10,20,.55);display:flex;align-items:flex-end}
+.webv>div{background:var(--card);border-radius:28px 28px 0 0;padding:26px 20px calc(26px + var(--bawah));width:100%;max-width:520px;margin:0 auto}
+.webv b{font-family:var(--judul);font-size:22px}.webv small{display:block;font-size:14.5px;line-height:1.55;color:var(--mute);margin:8px 0 16px}.webv>div>div{display:flex;gap:10px;flex-wrap:wrap}.webv .btn{text-decoration:none}
+#tesStatus:empty{display:none}#tesStatus{margin-top:0}
+details.bantu{margin-top:16px;font-size:14px;line-height:1.55}details.bantu summary{cursor:pointer;font-weight:700;padding:12px 0}details.bantu p{color:var(--mute);margin-bottom:9px}
 .langkah{display:flex;gap:12px;margin-top:16px;font-size:14px;line-height:1.55}
 .langkah>b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;background:var(--tint);color:var(--ontint)}
 .langkah>div{flex:1;min-width:0}.langkah .btn{margin-top:9px;display:inline-flex}
@@ -361,6 +383,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--prim)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.__hist = window.history; /* disimpan dulu: nama "history" dipakai fungsi halaman Riwayat */</script>
+<script src="pengaturan.js"></script>
 <script>
 /* ============================================================
    CONFIG — ubah ini untuk tiap salinan / pembeli
@@ -370,10 +393,12 @@ const CONFIG = {
   tagline: 'Catat uangmu, biar hidup makin berkilau',
   storageKey: 'bearuang_data_v1',   // JANGAN diganti: ini alamat data yang sudah tersimpan
   defaultTheme: 'violet',
-  price: 'Rp 29.000',                         // harga Premium (ubah sesuai keinginan)
-  buyUrl: 'https://lynk.id/USERNAME-KAMU',    // link tempat beli (Lynk.id / Shopee / WhatsApp)
-  repo: 'pearcelupita-svg/bearuang',          // repo GitHub tempat reminder jam 18.00 dijalankan
-  licenseSalt: 'bearuang-kunci-2026',         // kunci kode aktivasi — HARUS sama dengan generator-kode.html
+  /* harga, link beli, dan alamat server pengingat diatur di pengaturan.js */
+  price: (window.BERUANG||{}).harga || 'Rp 29.000',
+  buyUrl: /^https:\/\//.test((window.BERUANG||{}).linkBeli||'')? window.BERUANG.linkBeli : '',
+  server: /^https:\/\//.test((window.BERUANG||{}).serverReminder||'')? new URL(window.BERUANG.serverReminder).origin : '',
+  kunciLisensi: {x:'_JGsuAfybs6eIy_KaGGfWgB63FmVgDMOl4oo72fk398', y:'47a9Pvt1D68RLGYrOfSsw7RvIqbp0uAkfl9BRxOA6Ng'},   // kunci publik: cuma bisa mengecek kode, nggak bisa membuat kode
+  licenseSalt: 'bearuang-kunci-2026',         // rumus kode lama, cuma buat Premium yang sudah aktif sebelum v6
 };
 
 /* ---------- Logo & ikon garis (Lucide, lisensi ISC) ---------- */
@@ -864,6 +889,15 @@ function perjalanan(){
     <div class="badges" tabindex="0" aria-label="${n} dari ${BADGES.length} lencana">${[...BADGES].sort((a,b)=>b.ok()-a.ok()).map(b=>`<div class="badge ${b.ok()?'on':''}"><span class="e">${b.e}</span>${b.n}</div>`).join('')}</div>
   </div>`;
 }
+/* Satu ajakan paling penting, bisa ditutup (muncul lagi setelah 2 minggu) */
+const lewatHari = (tgl,n) => !tgl || (new Date(today())-new Date(tgl))/864e5>=n;
+function ajakan(){
+  const a=(id,i,b,k,btn,teks)=>`<div class="ajak"><span class="ic">${ik(i)}</span><div><b>${b}</b><small>${k}</small><button class="btn sm" id="${btn}">${teks}</button></div><button class="x" data-tutup="${id}" aria-label="Tutup">${ik('x','s')}</button></div>`;
+  const boleh=id=>lewatHari((S.tutup||{})[id],14);
+  if(CONFIG.server && S.tx.length && !pengingat() && boleh('rem')) return a('rem','bell','Biar nggak lupa nyatat','Pilih jamnya, nanti HP kamu yang ngingetin tiap hari.','nudgeOn','Nyalakan pengingat');
+  if(S.tx.length>=20 && lewatHari(S.backup,30) && boleh('backup')) return a('backup','download',S.backup?'Udah sebulan belum backup':'Amankan catatanmu','Data cuma ada di HP ini. Simpan salinannya, sekali tekan.','exp2','Backup sekarang');
+  return '';
+}
 function home(){
   const d = new Date(), hr = d.getHours(), m = txMonth(mkey(today())), inc = sum(m,'in'), out = sum(m,'out');
   const sapa = hr<11?'Pagi':hr<15?'Siang':hr<19?'Sore':'Malam';
@@ -885,6 +919,7 @@ function home(){
     <div class="ket">${!inc? 'Belum ada pemasukan bulan ini' : S.hide? 'Angka disembunyikan' : p>100? `Pengeluaran lewat ${money(out-inc)} dari pemasukan` : `${Math.round(p)}% pemasukan bulan ini udah terpakai`}</div>
   </section>
   ${due.length?`<button class="kabar" data-go="bills">${ik('bell')}<div><b>${esc(due[0].b.name)} ${due[0].st.left<0?`telat ${-due[0].st.left} hari`:due[0].st.left===0?'jatuh tempo hari ini':`${due[0].st.left} hari lagi`}</b><small>${money(due[0].b.amount)}${due.length>1?` dan ${due.length-1} tagihan lain`:''}</small></div>${ik('chevron-right','s')}</button>`:''}
+  ${ajakan()}
   ${hariIni()}
   ${menuUtama()}
   ${!isPremium()? premiumCard():''}
@@ -1152,7 +1187,7 @@ function settings(){
     ${r('data-go="bills"','bell','Tagihan rutin',S.bills.length?`${S.bills.length} tagihan`:'Kos, listrik, cicilan, langganan')}
   </div>
   <div class="card rapat">
-    ${r('id="remBtn"','clock','Reminder rekap jam 18.00',pengingat()?'Aktif di HP ini':'Belum dinyalakan')}
+    ${r('id="remBtn"','bell','Pengingat',pengingat()?`Aktif, ${teksHari(pengingat().hari)} jam ${titik(pengingat().jam)}`:'Biar nggak lupa nyatat dan bayar tagihan')}
     ${r('id="pinBtn"','lock','Kunci PIN',S.pin?'Aktif, diminta tiap app dibuka':'Belum dipasang')}
   </div>
   <div class="card rapat">
@@ -1199,6 +1234,18 @@ function hapusDompet(w){
 /* ============================================================
    EVENT
    ============================================================ */
+function backup(){ S.backup=today(); save(); download(`${slug(S.appName)}-backup-${today()}.json`, JSON.stringify(S,null,2),'application/json'); render(); }
+async function pulihkan(d){
+  const lama=isPremium()&&S.license, l=d.license;
+  S=migrate(Object.assign(defaults(),d));
+  S.license = l&&await kodeSah(l.name,l.code)? l : lama||undefined;
+  await cekLisensi(); save(); render(); toast('Data berhasil dipulihkan 🎉'); burst(80);
+}
+async function salin(teks, pesan){
+  try{ await navigator.clipboard.writeText(teks); }
+  catch(e){ const t=document.createElement('textarea'); t.value=teks; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast(pesan);
+}
 function on(sel, fn){ const el=$(sel); if(el) el.onclick=fn; }
 function bindCommon(){
   $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -1244,11 +1291,14 @@ function bindCommon(){
   $$('[data-debt]').forEach(b=>b.onclick=()=>openDebtDetail(debtOf(b.dataset.debt)));
   on('#tutAgain', openTutorial);
   const ib=$('#installBtn'); if(ib){ if(installEvt) ib.style.display=''; ib.onclick=async()=>{ installEvt.prompt(); const r=await installEvt.userChoice; installEvt=null; render(); if(r.outcome==='accepted') toast('App terpasang 🎉'); }; }
-  on('#exp', ()=>download(`${slug(S.appName)}-backup-${today()}.json`, JSON.stringify(S,null,2),'application/json'));
+  on('#exp', backup);
+  on('#exp2', backup);
+  on('#nudgeOn', openReminder);
+  $$('[data-tutup]').forEach(b=>b.onclick=()=>{ S.tutup={...S.tutup,[b.dataset.tutup]:today()}; save(); render(); });
   on('#imp', ()=>$('#impFile').click());
   const imf=$('#impFile'); if(imf) imf.onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
-    const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!Array.isArray(d.tx)) throw 0; S=migrate(Object.assign(defaults(),d)); save(); render(); toast('Data berhasil dipulihkan 🎉'); burst(80);}catch(err){ toast('File backup tidak valid 😕'); } };
+    const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!Array.isArray(d.tx)) throw 0; pulihkan(d);}catch(err){ toast('File backup tidak valid 😕'); } };
     r.readAsText(f);
   };
   on('#csv', ()=>{ if(!needPremium()) exportExcel(); });
@@ -1697,7 +1747,31 @@ function licenseCode(name){
   return 'BR-' + s.slice(0,5) + '-' + s.slice(5,10);
 }
 const cleanCode = c => String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-const isPremium = () => !!(S.license && S.license.name && cleanCode(S.license.code) === cleanCode(licenseCode(S.license.name)));
+/* Kode v6 = tanda tangan digital atas nama pembeli. Yang bisa bikin cuma pemegang generator-kode.html. */
+let licOk = false;
+const isPremium = () => licOk;
+const dariB64u = t => Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
+async function kodeSah(name, code){
+  const m=/^BR2-([\w-]{86})$/.exec(String(code||'').replace(/\s+/g,'')); if(!m||!normName(name)) return false;
+  try{
+    const kunci=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',...CONFIG.kunciLisensi},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},kunci,dariB64u(m[1]),new TextEncoder().encode('beruang-premium|'+normName(name)));
+  }catch(e){ return false; }
+}
+const kodeLama = l => l.at<'2026-12-25' && cleanCode(l.code)===cleanCode(licenseCode(l.name));
+async function cekLisensi(){ const l=S.license; licOk = !!(l&&l.name&&l.code) && (kodeLama(l) || await kodeSah(l.name,l.code)); }
+/* Terima link personal utuh, pesan WA yang ada link-nya, atau kode saja */
+function bacaKode(teks){
+  const u=/[?&]u=([^&\s]+)&k=([\w-]+)/.exec(teks);
+  if(u){ try{ return {name:decodeURIComponent(u[1].replace(/\+/g,' ')).trim(), code:u[2]}; }catch(e){} }
+  const c=/BR2-[\w-]{86}/.exec(teks.replace(/\s+/g,'')); return {name:'', code:c?c[0]:teks.trim()};
+}
+async function pakaiLisensi(name, code, via){
+  if(!await kodeSah(name,code)) return false;
+  S.license={name, code:code.replace(/\s+/g,''), at:today(), via}; licOk=true;
+  if(!S.name||S.name==='Kamu') S.name=name.split(' ')[0];
+  save(); return true;
+}
 
 const PREMIUM_PERKS = [
   ['gem','Tab Aset lengkap','Dana darurat, tabungan impian, dan investasi'],
@@ -1705,7 +1779,7 @@ const PREMIUM_PERKS = [
   ['cake-slice','Bagi gaji otomatis','Langsung pisahkan uang tabungan saat gajian'],
   ['file-spreadsheet','Export laporan Excel','Laporan rapi 3 sheet, siap dicetak'],
   ['gauge','Budget per kategori','Batas belanja biar nggak kebablasan'],
-  ['bell','Tagihan rutin','Kos, cicilan, langganan diingetin tiap bulan'],
+  ['bell','Pengingat tagihan','Notifikasi ke HP sehari sebelum dan pas jatuh tempo'],
   ['hand-coins','Utang & piutang','Catat siapa ngutang siapa, lengkap cicilannya'],
   ['palette','8 warna tema','Termasuk Neon & Mint, di luar 7 tema karakter'],
 ];
@@ -1718,26 +1792,27 @@ function openUpgrade(){
     <h2>${esc(S.appName)} Premium <button class="x" id="cls" aria-label="Tutup">${ik('x')}</button></h2>
     <p class="muted">Sekali bayar, pakai selamanya. Semua update ke depan ikut kamu dapat.</p>
     <div style="margin:14px 0">${PREMIUM_PERKS.map(([e,n,d])=>`<div class="splitrow"><span class="e">${ik(e)}</span><div class="mid"><b>${n}</b><small>${d}</small></div><span style="color:var(--in)">${ik('check')}</span></div>`).join('')}</div>
-    <a class="btn" id="buyNow" href="${esc(CONFIG.buyUrl)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Beli Premium · ${esc(CONFIG.price)}</a>
-    <div class="day" style="justify-content:center;margin-top:22px">Sudah punya kode?</div>
-    <label class="l">Nama pembeli (sesuai yang terdaftar)</label>
-    <input class="field" id="licName" placeholder="Nama kamu" value="${esc(S.license?.name||'')}" autocomplete="off">
-    <label class="l">Kode aktivasi</label>
-    <input class="field" id="licCode" placeholder="BR-XXXXX-XXXXX" style="text-transform:uppercase;letter-spacing:1px" autocomplete="off">
+    ${CONFIG.buyUrl?`<a class="btn" id="buyNow" href="${esc(CONFIG.buyUrl)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Beli Premium · ${esc(CONFIG.price)}</a>`:''}
+    <div class="day" style="justify-content:center;margin-top:22px">Sudah beli?</div>
+    <label class="l" for="licCode">Tempel link atau kode dari penjual</label>
+    <textarea class="field" id="licCode" rows="3" placeholder="https://…?u=Nama&k=BR2-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="resize:none;font-size:14px"></textarea>
+    <div id="licNamaBox" hidden><label class="l" for="licName">Nama pembeli, persis seperti di pesan penjual</label>
+    <input class="field" id="licName" placeholder="Nama kamu" autocomplete="off"></div>
     <button class="btn ghost" id="licGo" style="margin-top:12px">Aktifkan</button>`);
-  $('#licGo').onclick = () => {
-    const name = $('#licName').value.trim(), code = $('#licCode').value;
-    if(!name || !code){ toast('Isi nama & kode dulu ya'); return; }
-    if(cleanCode(code) !== cleanCode(licenseCode(name))){ toast('Kode tidak cocok 😕 Cek lagi nama & kodenya'); $('#licCode').focus(); return; }
-    S.license = {name, code: licenseCode(name), at: today()}; save(); closeSheet(); render();
-    toast('👑 Premium aktif! Selamat menikmati'); burst(240);
+  $('#licCode').oninput = () => { const r=bacaKode($('#licCode').value); $('#licNamaBox').hidden = !!r.name || !r.code; };
+  $('#licGo').onclick = async () => {
+    const r = bacaKode($('#licCode').value), name = r.name || $('#licName').value.trim();
+    if(!r.code){ toast('Tempel link atau kodenya dulu ya'); $('#licCode').focus(); return; }
+    if(!name){ $('#licNamaBox').hidden=false; toast('Isi nama pembelinya juga ya'); $('#licName').focus(); return; }
+    if(!await pakaiLisensi(name, r.code, 'manual')){ toast('Kode tidak cocok. Salin ulang dari pesan penjual ya'); return; }
+    closeSheet(); render(); toast('👑 Premium aktif! Selamat menikmati'); burst(240); sinkronReminder();
   };
 }
 
 function premiumCard(){
   return isPremium()
     ? `<div class="card rapat"><div class="baris" style="cursor:default"><span class="ic">${ik('crown')}</span><div class="mid"><b>Premium aktif</b><small>Atas nama ${esc(S.license.name)}</small></div></div></div>`
-    : `<div class="card rapat"><div class="baris" id="goPremium" role="button" tabindex="0"><span class="ic">${ik('crown')}</span><div class="mid"><b>Buka ${esc(S.appName)} Premium</b><small class="dua">Aset, investasi, Excel, dan tema · ${esc(CONFIG.price)}</small></div>${pan()}</div></div>`;
+    : `<div class="card rapat"><div class="baris" id="goPremium" role="button" tabindex="0"><span class="ic">${ik('crown')}</span><div class="mid"><b>Buka ${esc(S.appName)} Premium</b><small class="dua">Aset, pengingat tagihan, Excel, dan tema · ${esc(CONFIG.price)}</small></div>${pan()}</div></div>`;
 }
 
 /* Halaman Aset versi terkunci */
@@ -2076,7 +2151,7 @@ function exportExcel(){
    ============================================================ */
 const TUT_SLIDES = [
   {art:'*', h:`Selamat datang di <em>${'{app}'}</em>`,
-   p:'Teman kecilmu buat ngatur uang. Tanpa akun, tanpa internet. Semua data tersimpan aman di perangkatmu sendiri.'},
+   p:'Teman kecilmu buat ngatur uang. Tanpa akun, dan tetap jalan pas offline. Catatanmu tersimpan di perangkatmu sendiri.'},
   {art:'plus', h:'Catat dalam <em>5 detik</em>',
    p:'Tekan tombol tambah di bawah, isi jumlah, pilih kategori, selesai. Makin rutin dicatat, makin jelas uangmu lari ke mana.',
    mini:['Keluar','Masuk','Nabung']},
@@ -2086,7 +2161,7 @@ const TUT_SLIDES = [
   {art:'footprints', h:'Naik <em>tangga keuangan</em>',
    p:'Ikuti 5 langkah: rajin mencatat, dana darurat, mulai investasi. Saat gajian, fitur “Bagi gaji” bantu memisahkan uang tabungan dari awal.'},
   {art:'flame', h:'Jaga <em>streak</em>, kumpulkan lencana',
-   p:'Catat setiap hari untuk menjaga streak. Tiap catatan dapat XP. Naik level dari Pemula sampai Legenda!'},
+   p:'Catat setiap hari untuk menjaga streak dan naik level sampai Legenda. Takut lupa? Nyalain pengingat di Pengaturan, pilih jamnya sendiri.'},
   {art:'download', h:'Jangan lupa <em>backup</em>',
    p:'Karena data hanya ada di perangkat ini, rajin-rajin backup lewat Pengaturan, pilih Backup data. Ganti HP? Tinggal pulihkan.'},
   {art:'rocket', h:'Siap mulai?', name:true,
@@ -2487,17 +2562,16 @@ function setNewPin(){
 }
 
 /* ---------- Link personal: ?u=Nama&k=KODE ---------- */
-function claimLink(){
+async function claimLink(){
   let q; try{ q=new URLSearchParams(location.search); }catch(e){ return null; }
   const u=(q.get('u')||'').trim(), k=q.get('k');
   if(!u||!k) return null;
+  linkAsli=location.href;
   try{ window.__hist.replaceState(null,'',location.pathname); }catch(e){}
-  if(cleanCode(k)!==cleanCode(licenseCode(u))) return 'bad';
-  if(isPremium() && normName(S.license.name)===normName(u)) return 'already';
-  S.license={name:u, code:licenseCode(u), at:today(), via:'link'};
-  if(!S.name || S.name==='Kamu') S.name=u.split(' ')[0];
-  save(); return 'ok';
+  if(isPremium() && normName(S.license.name)===normName(u) && await kodeSah(u,S.license.code)) return 'already';
+  return await pakaiLisensi(u,k,'link')? 'ok' : 'bad';
 }
+let linkAsli='';
 function linkWelcome(r){
   if(r==='bad'){ toast('Link aktivasi nggak valid 😕 Coba minta link baru ke penjual'); return; }
   if(r==='already'){ toast('👑 Premium kamu sudah aktif'); return; }
@@ -2505,11 +2579,14 @@ function linkWelcome(r){
     <div style="text-align:center;padding:10px 0 4px">
       <div class="logo besar">${LOGO}</div>
       <h2 style="justify-content:center">Hai ${esc(S.name)}, Premium kamu aktif!</h2>
-      <p class="muted" style="margin:6px 0 4px">Semua fitur udah kebuka: aset & investasi, tagihan rutin, utang-piutang, export Excel, dan 8 tema.</p>
-      <p class="muted">Tips: pasang app ini ke layar utama biar gampang dibuka</p>
+      <p class="muted" style="margin:6px 0 4px">Aset, investasi, pengingat tagihan, utang-piutang, export Excel, dan semua tema udah kebuka.</p>
     </div>
-    <button class="btn" id="lwGo" style="margin-top:16px">Gas mulai!</button>`);
-  on('#lwGo', ()=>{ closeSheet(); go('assets'); });
+    ${IOS&&!TERPASANG()?`<div class="langkah"><b>1</b><div>Di iPhone, salin dulu link kamu. App di layar utama punya penyimpanan sendiri, jadi nanti perlu ditempel sekali.<br><button class="btn sm ghost" id="lwSalin">Salin link</button></div></div>
+    <div class="langkah"><b>2</b><div>Tekan tombol <b>Share</b> di Safari, lalu <b>Add to Home Screen</b>.</div></div>
+    <div class="langkah"><b>3</b><div>Buka ${esc(S.appName)} dari ikonnya, masuk <b>Pengaturan</b>, tekan <b>Buka Premium</b>, dan tempel link tadi.</div></div>`:''}
+    <button class="btn" id="lwGo" style="margin-top:18px">${IOS&&!TERPASANG()?'Lihat-lihat dulu di sini':'Gas mulai!'}</button>`);
+  on('#lwSalin', ()=>salin(linkAsli,'Link disalin'));
+  on('#lwGo', ()=>{ closeSheet(); if(!S.tutorialDone) setTimeout(openTutorial,250); else go('assets'); });
   burst(240);
 }
 
@@ -2587,61 +2664,166 @@ function openWrap(k){
   });
 }
 
-/* ---------- Reminder harian ----------
-   GitHub Actions ngirim "colekan" kosong jam 18.00; isi notifikasinya disusun di HP ini (sw.js)
-   dari ringkasan di bawah, jadi angka keuanganmu nggak pernah keluar dari HP. */
+/* ---------- Pengingat ----------
+   Server cuma ngirim "colekan" kosong di jam yang dipilih. Isi notifikasinya disusun di HP ini (sw.js)
+   dari ringkasan di bawah, jadi nama dan angka keuanganmu nggak pernah keluar dari HP.
+   Yang dikirim ke server: alamat notifikasi HP, jam, hari, zona waktu, dan tanggal pengingat tagihan. */
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const TERPASANG = () => matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+const REM_KEY = CONFIG.storageKey+'_reminder', JAM_TAGIHAN = '09:00';
+function pengingat(){ try{ const r=JSON.parse(localStorage.getItem(REM_KEY)); return r&&r.v===2? r : null; }catch(e){ return null; } }
+function simpanPengingat(r){ if(r) localStorage.setItem(REM_KEY, JSON.stringify(r)); else localStorage.removeItem(REM_KEY); tulisRekap(); }
+const titik = j => j.replace(':','.');
+const teksHari = h => h.length===7? 'tiap hari' : h.length===5&&[1,2,3,4,5].every(x=>h.includes(x))? 'Senin–Jumat' : [1,2,3,4,5,6,0].filter(x=>h.includes(x)).map(x=>HARI[x].slice(0,3)).join(', ');
+const plusHari = (tgl,n) => { const d=new Date(tgl+'T00:00'); d.setDate(d.getDate()+n); return dstr(d); };
+
+/* Tagihan yang belum dibayar, 6 bulan ke depan */
+function jadwalTagihan(){
+  if(!isPremium()) return [];
+  const out=[], kini=mkey(today());
+  S.bills.forEach(b=>{ for(let i=0;i<6;i++){ const k=shiftMonth(kini,i); if(b.paid&&b.paid[k]) continue;
+    const akhir=new Date(+k.slice(0,4),+k.slice(5,7),0).getDate(); out.push({n:b.name,a:b.amount,d:k+'-'+pad(Math.min(b.day||1,akhir))}); } });
+  return out;
+}
 function tulisRekap(){
   if(!('caches' in window)) return;
-  const l = S.tx.filter(t=>t.date===today()&&(t.type==='in'||t.type==='out'));
-  const o = {date:today(), masuk:sum(l,'in'), keluar:sum(l,'out'), n:l.length, name:S.name, rahasia:!!(S.hide||S.pin)};
+  const h=today(), l=S.tx.filter(t=>t.date===h&&(t.type==='in'||t.type==='out')), j=jatah(), r=pengingat();
+  const senin=plusHari(h,-((new Date().getDay()+6)%7)), mg=S.tx.filter(t=>t.type==='out'&&t.date>=senin&&t.date<=h);
+  const terakhir=S.tx.reduce((a,t)=>{ const d=t.logged||t.date; return d>a&&d<=h? d : a; },'');
+  const o={date:h, masuk:sum(l,'in'), keluar:sum(l,'out'), n:l.length, name:S.name, app:S.appName, rahasia:!!(S.hide||S.pin),
+    jatah:j? Math.round(j.sisa) : null, minggu:{senin, keluar:sum(mg,'out')}, streak:streak(), terakhir,
+    tagihan:r&&r.tagihan? jadwalTagihan() : [], jam:r?r.jam:'', jamTagihan:JAM_TAGIHAN, server:CONFIG.server, kirim:r?isiServer(r):null};
   caches.open('bearuang-rekap').then(c=>c.put('./__rekap', new Response(JSON.stringify(o)))).catch(()=>{});
+  sinkronReminder();
 }
-const REM_KEY = CONFIG.storageKey+'_reminder';
-function pengingat(){ try{ return JSON.parse(localStorage.getItem(REM_KEY)); }catch(e){ return null; } }
+
+function isiServer(r){
+  const h=today(), tgl=r.tagihan? jadwalTagihan().flatMap(x=>[plusHari(x.d,-1),x.d]).filter(d=>d>=h) : [];
+  return {e:r.e, jam:r.jam, hari:r.hari, zona:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jakarta', tagihan:[...new Set(tgl)].sort().slice(0,190), jamTagihan:JAM_TAGIHAN};
+}
+async function keServer(jalur, isi){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),15000);
+  try{
+    const r=await fetch(CONFIG.server+jalur, isi? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isi),signal:c.signal} : {signal:c.signal});
+    const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.salah||'server'); return d;
+  } finally{ clearTimeout(t); }
+}
+/* Kirim ulang jadwal kalau ada yang berubah (jam, hari, tagihan baru, tagihan lunas) */
+let sinkT;
+function sinkronReminder(){
+  if(!CONFIG.server || !pengingat()) return;
+  clearTimeout(sinkT); sinkT=setTimeout(async()=>{
+    const r=pengingat(); if(!r) return;
+    const isi=isiServer(r), cap=JSON.stringify(isi);
+    if(r.cap===cap && Date.now()-(r.kirim||0)<7*864e5) return;
+    try{ await keServer('/pasang',isi); const k=pengingat(); if(k&&k.e===r.e) localStorage.setItem(REM_KEY,JSON.stringify({...k,cap,kirim:Date.now()})); }catch(e){}
+  }, 1200);
+}
+addEventListener('online', sinkronReminder);
+
+async function langganan(){
+  const reg=await navigator.serviceWorker.ready, {kunci}=await keServer('/kunci');
+  let s=await reg.pushManager.getSubscription();
+  const pakai=s&&s.options&&s.options.applicationServerKey? b64u(s.options.applicationServerKey) : '';
+  if(s && pakai!==kunci){ await s.unsubscribe(); s=null; }
+  return s || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:dariB64u(kunci)});
+}
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-async function nyalakanReminder(){
+async function nyalakanReminder(pilih){
   if(await Notification.requestPermission()!=='granted') throw new Error('izin');
-  const reg = await navigator.serviceWorker.ready;
-  const kp = await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
-  const pub = await crypto.subtle.exportKey('raw',kp.publicKey), j = await crypto.subtle.exportKey('jwk',kp.privateKey);
-  const lama = await reg.pushManager.getSubscription(); if(lama) await lama.unsubscribe();
-  const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:new Uint8Array(pub)});
-  const kode = 'BRP1.'+b64u(new TextEncoder().encode(JSON.stringify({e:sub.endpoint,d:j.d,x:j.x,y:j.y})));
-  localStorage.setItem(REM_KEY, JSON.stringify({kode,e:sub.endpoint}));
+  const s=await langganan(), r={v:2, e:s.endpoint, ...pilih}, isi=isiServer(r);
+  await keServer('/pasang',isi);
+  simpanPengingat({...r, cap:JSON.stringify(isi), kirim:Date.now()});
 }
-function openReminder(){
-  const r = pengingat(), gh = 'https://github.com/'+CONFIG.repo;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), pasang = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const bisa = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-  let isi;
-  if(!bisa) isi = ios && !pasang
-    ? '<p style="margin-top:12px;line-height:1.6">Di iPhone, notifikasi cuma jalan kalau app-nya dipasang dulu. Buka di Safari, tekan tombol <b>Share</b>, pilih <b>Add to Home Screen</b>, lalu buka BerUang dari ikonnya dan balik ke sini. Butuh iOS 16.4 ke atas.</p>'
-    : '<p style="margin-top:12px;line-height:1.6">Browser ini belum mendukung notifikasi. Coba buka lewat Chrome di Android, atau Safari di iPhone.</p>';
-  else if(!r) isi = `<p style="margin-top:12px;line-height:1.6">Pertama, izinkan notifikasi di HP ini. Habis itu muncul satu kode buat disimpan di GitHub kamu, cukup sekali.</p>
-    ${Notification.permission==='denied'?'<p class="warn">Izin notifikasi lagi diblokir. Buka pengaturan situs/app di HP kamu, izinkan notifikasi, lalu coba lagi.</p>':''}
-    <button class="btn" id="remOn" style="margin-top:16px">Nyalakan notifikasi</button>`;
-  else isi = `
-    <div class="langkah"><b>1</b><div>Salin kode ini. Jangan dibagikan ke orang lain.
-      <textarea class="field kode" id="remKode" readonly>${esc(r.kode)}</textarea>
-      <button class="btn sm" id="remCopy">Salin kode</button></div></div>
-    <div class="langkah"><b>2</b><div>Buka GitHub. Isi <b>Name</b> dengan <b>PENGINGAT</b>, tempel kodenya di <b>Secret</b>, lalu tekan <b>Add secret</b>.
-      <a class="btn sm ghost" href="${gh}/settings/secrets/actions/new" target="_blank" rel="noopener" style="margin-top:8px">Buka halaman secret</a></div></div>
-    <div class="langkah"><b>3</b><div>Buat ngetes, buka halaman ini, tekan <b>Run workflow</b>, dan tunggu sekitar semenit.
-      <a class="btn sm ghost" href="${gh}/actions/workflows/pengingat.yml" target="_blank" rel="noopener" style="margin-top:8px">Buka halaman tes</a></div></div>
-    <div style="display:grid;gap:10px;margin-top:20px"><button class="btn ghost" id="remTes">Lihat contoh notifikasi</button><button class="btn danger" id="remOff">Matikan reminder di HP ini</button></div>`;
-  openSheet(`<h2>Reminder Jam 18.00 <button class="x" id="cls" aria-label="Tutup">${ik('x')}</button></h2>${isi}`);
-  on('#remOn', async()=>{ const b=$('#remOn'); b.disabled=true; b.textContent='Sebentar…';
-    try{ await nyalakanReminder(); render(); toast('Notifikasi aktif ✅'); }catch(e){ toast(e.message==='izin'?'Izin notifikasinya belum dikasih':'Gagal nyambung, coba lagi ya'); }
-    openReminder(); });
-  on('#remCopy', async()=>{ try{ await navigator.clipboard.writeText(r.kode); }catch(e){ $('#remKode').select(); document.execCommand('copy'); } toast('Kode disalin 📋'); });
-  on('#remTes', async()=>{ tulisRekap(); const g=await navigator.serviceWorker.ready; setTimeout(()=>g.active.postMessage('tes-rekap'),300); });
-  on('#remOff', async()=>{ try{ const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if(s) await s.unsubscribe(); }catch(e){} localStorage.removeItem(REM_KEY); closeSheet(); render(); toast('Reminder dimatikan'); });
+async function matikanReminder(){
+  const r=pengingat(); simpanPengingat(null);
+  if(r) keServer('/lepas',{e:r.e}).catch(()=>{});
+  try{ const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if(s) await s.unsubscribe(); }catch(e){}
 }
-/* langganan notifikasi kadang diganti browser; kalau beda, kodenya harus diperbarui */
+/* Alamat notifikasi kadang diganti browser. Sambungkan lagi diam-diam selama izinnya masih ada. */
 async function cekReminder(){
-  const r=pengingat(); if(!r || !('serviceWorker' in navigator)) return;
-  try{ const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
-    if(!s || s.endpoint!==r.e){ localStorage.removeItem(REM_KEY); toast('🌇 Reminder terputus, nyalakan lagi di Pengaturan'); if(view==='settings') render(); } }catch(e){}
+  const r=pengingat(); if(!r || !CONFIG.server || !('serviceWorker' in navigator)) return;
+  try{
+    if(Notification.permission!=='granted'){ simpanPengingat(null); toast('Izin notifikasi dicabut, jadi pengingat mati'); if(view==='settings'||view==='home') render(); return; }
+    const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if(!s || s.endpoint!==r.e){ const b=await langganan(), n={...r,e:b.endpoint}; await keServer('/pasang',{...isiServer(n),lama:r.e}); simpanPengingat({...n,cap:JSON.stringify(isiServer(n)),kirim:Date.now()}); }
+  }catch(e){}
+}
+function linkKalender(r){
+  const [h,m]=r.jam.split(':').map(Number), d=new Date(); d.setHours(h,m,0,0); if(d<new Date()) d.setDate(d.getDate()+1);
+  while(!r.hari.includes(d.getDay())) d.setDate(d.getDate()+1);
+  const f=x=>dstr(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00', a=new Date(+d+10*6e4);
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Catat keuangan hari ini',details:'Buka '+S.appName+': '+location.origin+location.pathname,dates:f(d)+'/'+f(a),ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,recur:'RRULE:FREQ=WEEKLY;BYDAY='+r.hari.map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(',')});
+}
+
+let tesT=0;
+function tesMasuk(){ if(!tesT) return; clearTimeout(tesT); tesT=0; const el=$('#tesStatus'); if(el){ el.className='status ok'; el.innerHTML=ik('check')+'<span>Notifikasinya masuk. Pengingat siap dipakai.</span>'; } }
+async function tesReminder(){
+  const el=$('#tesStatus'), r=pengingat(), tulis=(k,t)=>{ el.className='status '+k; el.innerHTML=t; };
+  if(!r||tesT) return;
+  tulis('','Lagi dikirim dari server…');
+  const gagal=t=>{ clearTimeout(tesT); tesT=0; tulis('buruk',t); };
+  tesT=setTimeout(()=>gagal('Udah dikirim, tapi belum kelihatan masuk. Cek bagian “Notifikasi nggak masuk?” di bawah.'),25000);
+  try{ await (await caches.open('bearuang-rekap')).put('./__tes', new Response(String(Date.now()))); await keServer('/tes',{e:r.e}); }
+  catch(e){
+    if(e.message==='belum-terdaftar'){ localStorage.setItem(REM_KEY,JSON.stringify({...r,cap:''})); gagal('Sambungannya putus. Matikan pengingat, lalu nyalakan lagi.'); }
+    else gagal(e.message==='sebentar'?'Baru aja dites. Tunggu 10 detik, lalu coba lagi.':'Belum bisa nyambung. Cek internet kamu, lalu coba lagi.');
+  }
+}
+
+function openReminder(){
+  const r=pengingat(), bisa='serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, kepala=`<h2>Pengingat <button class="x" id="cls" aria-label="Tutup">${ik('x')}</button></h2>`;
+  if(!CONFIG.server) return openSheet(kepala+'<p style="margin-top:12px;line-height:1.6">Pengingat belum tersedia di versi ini.</p>');
+  if(!bisa) return openSheet(kepala+(IOS&&!TERPASANG()
+    ? `<p style="margin-top:12px;line-height:1.6">Di iPhone, notifikasi baru bisa jalan setelah app dipasang ke layar utama. Butuh iOS 16.4 ke atas.</p>
+      <div class="langkah"><b>1</b><div>Buka halaman ini di Safari, lalu tekan tombol <b>Share</b>.</div></div>
+      <div class="langkah"><b>2</b><div>Pilih <b>Add to Home Screen</b>, lalu <b>Add</b>.</div></div>
+      <div class="langkah"><b>3</b><div>Buka ${esc(S.appName)} dari ikonnya, lalu balik ke menu Pengingat.</div></div>
+      ${S.tx.length?'<p class="status">App di layar utama mulai dari kosong. Backup dulu datamu di Pengaturan, lalu pulihkan di sana.</p>':''}`
+    : '<p style="margin-top:12px;line-height:1.6">Browser ini belum mendukung notifikasi. Buka lewat Chrome di Android, atau Safari di iPhone.</p>'));
+  const st={jam:r?.jam||'18:00', hari:r?.hari||[0,1,2,3,4,5,6], tagihan:r?r.tagihan:isPremium()};
+  const contoh=()=>`<div class="notif"><div class="logo">${LOGO}</div><div style="flex:1"><b><time>${titik(st.jam)}</time>Waktunya rekap${S.name&&S.name!=='Kamu'?', '+esc(S.name):''}!</b><small>Masuk Rp 0, keluar Rp 45.000 dari 2 catatan. Ada yang kelewat?</small></div></div>`;
+  const blok=!r && Notification.permission==='denied';
+  openSheet(`${kepala}
+    ${r?`<div class="status ok">${ik('check')}<span>Aktif di HP ini</span></div>`:`<div id="contoh">${contoh()}</div>`}
+    <label class="l" for="remJam">Ingetin nyatat jam</label>
+    <input class="jam" type="time" id="remJam" value="${st.jam}">
+    <div class="chips" style="margin-top:10px;justify-content:center">${['12:00','18:00','20:00','21:00'].map(j=>`<button class="chip ${j===st.jam?'on':''}" data-jam="${j}">${titik(j)}</button>`).join('')}</div>
+    <label class="l">Hari</label>
+    <div class="hari7">${[1,2,3,4,5,6,0].map(d=>`<button data-hr="${d}" class="${st.hari.includes(d)?'on':''}" aria-pressed="${st.hari.includes(d)}" aria-label="${HARI[d]}">${['Mg','Sn','Sl','Rb','Km','Jm','Sb'][d]}</button>`).join('')}</div>
+    <div class="baris" id="remTag" role="switch" aria-checked="${!!(st.tagihan&&isPremium())}" tabindex="0" style="margin-top:14px"><span class="ic">${ik('receipt-text')}</span><div class="mid"><b>Ingetin tagihan</b><small class="dua">Jam 09.00, sehari sebelum dan pas jatuh tempo</small></div>${isPremium()?`<span class="saklar ${st.tagihan?'on':''}"></span>`:ik('lock','s')}</div>
+    ${blok?`<p class="status buruk">Izin notifikasi lagi diblokir. ${TERPASANG()?'Buka info aplikasi di HP kamu':'Tekan ikon di sebelah alamat web, pilih Izin'}, nyalakan Notifikasi, lalu balik ke sini.</p>`:''}
+    <div style="display:grid;gap:10px;margin-top:18px">
+      ${r?`<button class="btn" id="remTes">Tes sekarang</button><div id="tesStatus"></div><button class="btn danger" id="remOff">Matikan pengingat</button>`
+         :`<button class="btn" id="remOn">Nyalakan pengingat</button>`}
+    </div>
+    ${r?`<details class="bantu"><summary>Notifikasi nggak masuk?</summary>
+      <p>Pastikan HP online dan mode Jangan Ganggu mati.</p>
+      <p>Di Xiaomi, Oppo, Vivo, Realme, atau Samsung, buka info aplikasi ${TERPASANG()?esc(S.appName)+' dan Chrome':'Chrome'}, lalu atur baterainya ke <b>Tanpa batasan</b>.</p>
+      <p>Masih nggak masuk? <a href="${esc(linkKalender(st))}" id="remKal" target="_blank" rel="noopener" style="color:var(--prim);font-weight:700">Pasang di Google Calendar</a> sebagai cadangan.</p></details>`
+      :`<p class="muted" style="margin-top:14px">Catatan keuanganmu tetap di HP. Yang disimpan server cuma alamat notifikasi, jadwal, dan tanggal pengingat tagihan.</p>`}`);
+  const ubah=()=>{ if(!r){ $('#contoh').innerHTML=contoh(); return; } const k=pengingat(); if(!k) return; simpanPengingat({...k,...st}); $('#remKal').href=linkKalender(st); if(view==='settings') render(); };
+  const setJam=j=>{ st.jam=j; $('#remJam').value=j; $$('[data-jam]').forEach(b=>b.classList.toggle('on',b.dataset.jam===j)); ubah(); };
+  $('#remJam').onchange=e=>{ if(e.target.value) setJam(e.target.value.slice(0,5)); else e.target.value=st.jam; };
+  $$('[data-jam]').forEach(b=>b.onclick=()=>setJam(b.dataset.jam));
+  $$('[data-hr]').forEach(b=>b.onclick=()=>{ const d=+b.dataset.hr, ada=st.hari.includes(d); if(ada&&st.hari.length===1){ toast('Pilih minimal satu hari ya'); return; }
+    st.hari=ada? st.hari.filter(x=>x!==d) : [...st.hari,d].sort(); b.classList.toggle('on',!ada); b.setAttribute('aria-pressed',!ada); ubah(); });
+  $('#remTag').onclick=()=>{ if(needPremium()) return; st.tagihan=!st.tagihan; $('#remTag .saklar').classList.toggle('on',st.tagihan); $('#remTag').setAttribute('aria-checked',st.tagihan); ubah(); };
+  on('#remOn', async()=>{ const b=$('#remOn'); b.disabled=true; b.textContent='Sebentar…';
+    try{ await nyalakanReminder(st); render(); burst(80); openReminder(); tesReminder(); }
+    catch(e){ toast(e.message==='izin'?'Izin notifikasinya belum dikasih':'Belum bisa nyambung, coba lagi ya'); if($('#remOn')) openReminder(); } });
+  on('#remTes', tesReminder);
+  on('#remOff', async()=>{ await matikanReminder(); closeSheet(); render(); toast('Pengingat dimatikan'); });
+}
+
+/* Dibuka dari dalam Instagram/TikTok: datanya kepisah dari browser biasa, jadi arahkan keluar */
+function bannerWebview(url){
+  if(!/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|Line\//i.test(navigator.userAgent)) return;
+  const android=/Android/.test(navigator.userAgent), d=document.createElement('div'); d.className='webv';
+  d.innerHTML=`<div><b>Buka di ${android?'Chrome':'Safari'} dulu, yuk</b><small>Kamu lagi di browser bawaan medsos. Kalau nyatat di sini, datanya bisa hilang dan pengingat nggak jalan.</small>
+    <div>${android?`<a class="btn sm" href="intent://${esc(url.replace(/^https?:\/\//,''))}#Intent;scheme=https;package=com.android.chrome;end">Buka di Chrome</a>`:''}<button class="btn sm ${android?'ghost':''}">Salin link</button></div></div>`;
+  d.querySelector('button').onclick=()=>salin(url,'Link disalin, tempel di '+(android?'Chrome':'Safari'));
+  document.body.append(d);
 }
 function openRekap(){
   const l=S.tx.filter(t=>t.date===today()).sort(sortTx), m=sum(l,'in'), k=sum(l,'out');
@@ -2656,19 +2838,26 @@ function openRekap(){
   on('#rkAdd', ()=>openTx()); on('#rkOk', ()=>{ closeSheet(); burst(80); });
   $$('#sheet [data-edit]').forEach(b=>b.onclick=()=>editTx(S.tx.find(x=>x.id===b.dataset.edit)));
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ if(e.data==='buka-rekap') openRekap(); });
+function bukaDari(apa){ if(apa==='catat') openTx(); else if(apa==='tagihan'&&isPremium()) go('bills'); else openRekap(); }
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e=>{ const d=e.data||{}; if(d.buka) bukaDari(d.buka); if(d.masuk) tesMasuk(); });
 
 /* ---------- Mulai ---------- */
-const linkResult = claimLink();
-try{ window.__hist.scrollRestoration='manual'; window.__hist.replaceState({v:'home',d:0},'',location.href); }catch(e){}
-render();
-if(!S.tutorialDone) setTimeout(openTutorial, 400);
-else if(linkResult) setTimeout(()=>linkWelcome(linkResult), 400);
-if(S.pin) showLock();
-if(new URLSearchParams(location.search).has('rekap')){ window.__hist.replaceState({v:'home',d:0},'',location.pathname); if(S.tutorialDone) setTimeout(openRekap, 400); }
-tulisRekap(); cekReminder(); perbaruiEmas();
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) perbaruiEmas(); });
-setInterval(()=>{ if(!document.hidden) perbaruiEmas(); }, 10*6e4);
+(async()=>{
+  await cekLisensi();
+  const q=new URLSearchParams(location.search), linkResult = await claimLink();
+  try{ window.__hist.scrollRestoration='manual'; window.__hist.replaceState({v:'home',d:0},'',location.pathname); }catch(e){}
+  render();
+  if(S.pin) showLock();
+  if(linkResult==='ok') setTimeout(()=>linkWelcome(linkResult), 400);
+  else if(!S.tutorialDone) setTimeout(openTutorial, 400);
+  else if(linkResult) setTimeout(()=>linkWelcome(linkResult), 400);
+  else if(q.has('buka')) setTimeout(()=>bukaDari(q.get('buka')), 400);
+  bannerWebview(linkAsli||location.href);
+  tulisRekap(); cekReminder(); perbaruiEmas();
+  try{ navigator.storage?.persist?.(); }catch(e){}
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) perbaruiEmas(); });
+  setInterval(()=>{ if(!document.hidden) perbaruiEmas(); }, 10*6e4);
+})();
 
 </script>
 </body>

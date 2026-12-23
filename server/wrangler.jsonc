@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beruang-pengingat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "ASAL": "https://pearcelupita-svg.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "beruang-pengingat" }]
+}
