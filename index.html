@@ -139,10 +139,10 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 <section id="harga" style="padding-top:0"><div class="w">
   <h2>Sekali bayar, bukan langganan</h2>
   <div class="harga">
-    <div class="paket"><h3>Gratis</h3><div class="rp">Rp 0</div><small>selamanya</small>
+    <div class="paket"><h3>Gratis</h3><div class="rp" data-gratis>Rp 0</div><small>bayar seikhlasnya, Rp 0 pun boleh</small>
       <ul><li>Catat pemasukan dan pengeluaran</li><li>Pengingat harian</li><li>Laporan dan kalender bulanan</li><li>Banyak dompet dan transfer</li><li>Karakter, streak, dan lencana</li><li>Kunci PIN dan backup</li></ul>
-      <a class="btn g" href="BeaRuang-webapp/">Coba gratis</a></div>
-    <div class="paket u"><h3>Premium</h3><div class="rp" data-harga>Rp 29.000</div><small>sekali bayar, termasuk update berikutnya</small>
+      <a class="btn g" href="BeaRuang-webapp/">Coba gratis</a><a class="btn g" style="margin-top:10px" data-dukung href="#">Bayar seikhlasnya</a></div>
+    <div class="paket u"><h3>Premium</h3><div class="rp" data-harga>Rp 24.999</div><small>sekali bayar, termasuk update berikutnya</small>
       <ul><li>Semua yang ada di Gratis</li><li>Pengingat tagihan sebelum jatuh tempo</li><li>Budget per kategori dan jatah harian</li><li>Dana darurat, tabungan impian, dan investasi</li><li>Bagi gaji otomatis</li><li>Utang dan piutang</li><li>Laporan Excel</li><li>8 warna tema</li></ul>
       <a class="btn" data-beli href="#">Beli Premium</a></div>
   </div>
@@ -166,8 +166,10 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
 
 <script>
 const A = self.BERUANG || {}, beli = /^https:\/\//.test(A.linkBeli || '') ? A.linkBeli : '';
+document.querySelectorAll('[data-gratis]').forEach(e => e.textContent = A.hargaGratis || e.textContent);
 document.querySelectorAll('[data-harga]').forEach(e => e.textContent = A.harga || e.textContent);
-document.querySelectorAll('[data-beli]').forEach(e => { if (beli) { e.href = beli; e.target = '_blank'; e.rel = 'noopener'; } else e.remove(); });
+const pasang = (q, link) => document.querySelectorAll(q).forEach(e => { if (/^https:\/\//.test(link || '')) { e.href = link; e.target = '_blank'; e.rel = 'noopener'; } else e.remove(); });
+pasang('[data-beli]', beli); pasang('[data-dukung]', A.linkSeikhlasnya);
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
