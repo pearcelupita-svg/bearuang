@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff0e3">
+<title>Aktifkan BerUang Premium</title>
+<link rel="icon" href="BeaRuang-webapp/icons/icon-192.png">
+<style>
+@font-face{font-family:Jakarta;src:url(BeaRuang-webapp/fonts/jakarta.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Bricolage;src:url(BeaRuang-webapp/fonts/bricolage.woff2) format('woff2');font-weight:600 800;font-display:swap}
+:root{color-scheme:light;--tua:#292a66;--tint:#fff0e3;--tint2:#ffd9b8;--mute:#585c69;--line:#e4e4ea}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+body{background:var(--tint);color:#17171c;font:17px/1.6 Jakarta,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:26px 18px 70px;display:grid;gap:18px}
+h1,h2{font-family:Bricolage,Jakarta,sans-serif;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}h1{font-size:clamp(34px,8vw,48px);font-weight:760}h2{font-size:24px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Bricolage,sans-serif;text-decoration:none;color:inherit;margin-bottom:12px}.brand img{width:36px;border-radius:11px}
+.k{background:#fff;border-radius:30px;padding:26px 24px;display:grid;gap:14px}.mute{color:var(--mute)}
+label{font-weight:700;display:grid;gap:6px}input{font:inherit;font-weight:400;min-height:52px;border:1px solid #c9cad3;border-radius:15px;padding:0 15px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;border:0;border-radius:17px;background:var(--tua);color:#fff;font:700 17px Jakarta,sans-serif;text-decoration:none;text-align:center;cursor:pointer}.btn.g{background:var(--tint2);color:var(--tua)}.btn:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fb923c;outline-offset:3px}
+.link{background:#f5f5f7;border-radius:15px;padding:13px 15px;font-size:14px;line-height:1.5;word-break:break-all;user-select:all}
+.galat{background:#fde9e7;color:#8f2320;border-radius:15px;padding:12px 15px}
+.tab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f5f5f7;border-radius:17px;padding:5px}.tab button{min-height:46px;border:0;border-radius:13px;background:none;font:700 15px Jakarta,sans-serif;color:inherit;cursor:pointer}.tab [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(20,20,50,.12)}
+ol{list-style:none;padding:0;display:grid;gap:16px;counter-reset:n}li{counter-increment:n;padding-left:50px;position:relative;min-height:36px;padding-top:3px}li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--tint2);color:var(--tua);font:760 19px/36px Bricolage,sans-serif;text-align:center}
+</style>
+<script src="BeaRuang-webapp/pengaturan.js"></script>
+</head>
+<body><main>
+<div><a class="brand" href="./"><img src="BeaRuang-webapp/icons/icon-192.png" alt="" width="36" height="36">BerUang</a>
+<h1>Makasih udah beli Premium!</h1></div>
+
+<section class="k" id="tunggu"><h2>Cek email kamu</h2><p>Link aktivasi atas nama kamu dikirim ke email yang kamu isi waktu bayar. Kalau belum kelihatan, cek juga folder spam atau promosi.</p></section>
+
+<form class="k" id="form" hidden><h2>Ambil link kamu</h2><p class="mute">Isi data yang sama kayak waktu bayar di Lynk.id.</p>
+<label for="email">Email<input id="email" type="email" autocomplete="email" required></label>
+<label for="hp">4 angka terakhir nomor HP<input id="hp" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="7890"></label>
+<p class="galat" id="galat" role="alert" hidden></p>
+<button class="btn">Ambil link Premium</button><p class="mute">Link yang sama juga dikirim ke email kamu.</p></form>
+
+<section class="k" id="hasil" hidden><h2 id="hai"></h2><p>Ini link khusus kamu. Simpan ya, nanti kepakai kalau ganti HP.</p><div class="link" id="link"></div>
+<a class="btn" id="buka" href="#">Aktifkan di HP ini</a><button class="btn g" id="salin" type="button">Salin link</button><a class="btn g" id="wa" href="#" target="_blank" rel="noopener">Simpan ke WhatsApp sendiri</a></section>
+
+<section class="k"><h2>Cara pasangnya</h2>
+<div class="tab" id="tab"><button type="button" data-t="android">Android</button><button type="button" data-t="iphone">iPhone</button><button type="button" data-t="laptop">Laptop</button></div>
+<ol data-p="android"><li>Buka link khusus kamu di Chrome. Premium langsung aktif.</li><li>Tekan menu ⋮ di pojok kanan atas, pilih <b>Tambahkan ke layar utama</b>.</li><li>Buka BerUang dari ikonnya, masuk <b>Pengaturan</b>, lalu nyalain pengingat.</li></ol>
+<ol data-p="iphone"><li>Salin link khusus kamu.</li><li>Buka <a href="BeaRuang-webapp/">BerUang</a> di Safari, tekan tombol Share, pilih <b>Add to Home Screen</b>.</li><li>Buka BerUang dari ikonnya, masuk <b>Pengaturan</b>, tekan <b>Buka BerUang Premium</b>, lalu tempel link kamu.</li><li>Masih di Pengaturan, nyalain pengingat.</li></ol>
+<ol data-p="laptop"><li>Buka link khusus kamu di Chrome atau Edge. Premium langsung aktif di browser itu.</li><li>Mau dipakai di HP juga? Buka link yang sama di HP. Catatannya tersimpan terpisah di tiap perangkat.</li></ol></section>
+
+<section class="k"><h2>Ada kendala?</h2><p>Hubungi penjual lewat halaman Lynk.id tempat kamu beli, dan sertakan email yang dipakai waktu bayar.</p></section>
+</main>
+<script>
+const $ = i => document.getElementById(i), server = (self.BERUANG || {}).serverKode || '';
+const pilih = t => { document.querySelectorAll('#tab button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); document.querySelectorAll('[data-p]').forEach(o => o.hidden = o.dataset.p !== t); };
+document.querySelectorAll('#tab button').forEach(b => b.onclick = () => pilih(b.dataset.t));
+pilih(/iPhone|iPad/.test(navigator.userAgent) ? 'iphone' : /Android/.test(navigator.userAgent) ? 'android' : 'laptop');
+/* Formulir cuma muncul kalau server kodenya sudah siap */
+if (/^https:\/\//.test(server)) fetch(server + '/siap').then(r => r.json()).then(d => { if (d.siap) { $('form').hidden = false; $('tunggu').hidden = true; } }).catch(() => {});
+const SALAH = { 'tidak-ketemu': 'Belum ketemu. Cek lagi email dan 4 angka terakhir nomor HP-nya. Kalau baru aja bayar, tunggu sebentar lalu coba lagi.', kebanyakan: 'Udah kebanyakan coba. Tunggu satu jam, atau cek email kamu.' };
+$('form').onsubmit = async e => {
+  e.preventDefault(); const b = $('form').querySelector('button'); b.disabled = true; $('galat').hidden = true;
+  try {
+    const r = await fetch(server + '/ambil', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('email').value, hp: $('hp').value }) }), d = await r.json();
+    if (!r.ok) throw d.salah;
+    $('hai').textContent = `Hai ${d.nama}, ketemu!`; $('link').textContent = $('buka').href = d.link; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(d.pesan);
+    $('form').hidden = true; $('hasil').hidden = false; $('hasil').scrollIntoView({ block: 'center' });
+  } catch (x) { $('galat').textContent = SALAH[x] || 'Lagi gangguan. Coba lagi sebentar, atau cek email kamu.'; $('galat').hidden = false; }
+  b.disabled = false;
+};
+$('salin').onclick = async () => { try { await navigator.clipboard.writeText($('link').textContent); $('salin').textContent = 'Tersalin'; } catch { getSelection().selectAllChildren($('link')); $('salin').textContent = 'Tekan lama link-nya buat salin'; } };
+</script>
+</body></html>

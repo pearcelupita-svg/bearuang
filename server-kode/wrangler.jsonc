@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beruang-kode",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": { "SITUS": "https://pearcelupita-svg.github.io/bearuang/" },
+  "d1_databases": [{ "binding": "DB", "database_name": "beruang-kode" }]
+}
